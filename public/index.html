@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone | Task Manager + File Hub on AWS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="badge">AWS CAPSTONE PROJECT</div>
+  <h1>Task Manager + File Hub</h1>
+  <p>Full Stack App (Frontend + Backend + Database) — Ready for EC2 • S3 • VPC • ELB • Auto Scaling • EBS • IAM</p>
+  <div class="links">
+    <span id="health">Checking health...</span>
+    <a href="/api/health" target="_blank">/api/health (ELB)</a>
+    <a href="/api/aws-info" target="_blank">/api/aws-info</a>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1️⃣ Project Tasks (Database Demo)</h2>
+    <div class="row">
+      <input id="title" placeholder="e.g. Configure VPC with 2 subnets">
+      <input id="owner" placeholder="Member name">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+    <ul id="tasks"></ul>
+  </section>
+
+  <section class="card">
+    <h2>2️⃣ File Hub (S3 / EBS Demo)</h2>
+    <p>Upload here saves to <code>/uploads</code> on laptop → on AWS this folder is on <b>EBS volume</b> and synced to <b>S3 bucket</b>.</p>
+    <div class="row">
+      <input type="file" id="file">
+      <button onclick="uploadFile()">Upload</button>
+    </div>
+    <div id="files" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>3️⃣ AWS Architecture (Speak this in Viva)</h2>
+    <pre>Users → ELB (port 80) → Auto Scaling Group (2-3x EC2) → Node.js App :3000
+                              ↳ EBS 30GB (/data + /uploads)
+                              ↳ S3 bucket (file backups + images)
+                              ↳ IAM Role (EC2 → S3 access)
+                         All inside Custom VPC (public subnets + IGW)</pre>
+    <ul class="arch">
+      <li><b>VPC:</b> capstone-vpc (10.0.0.0/16), 2 public subnets, IGW, route table</li>
+      <li><b>EC2:</b> Amazon Linux 2023, Node 20, app on port 3000</li>
+      <li><b>EBS:</b> 30GB gp3 mounted, stores db.json + uploads</li>
+      <li><b>S3:</b> team-capstone-2026 bucket, versioning ON</li>
+      <li><b>IAM:</b> EC2-S3-Access-Role + 3 team users</li>
+      <li><b>ELB:</b> ALB, listener 80 → target group /api/health</li>
+      <li><b>Auto Scaling:</b> Min 2, Max 3, CPU &gt; 60% scale out</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Capstone Project • Show <b>/api/health</b> + S3 bucket + 2 EC2s in demo for full marks ✅</footer>
+<script src="app.js"></script>
+</body>
+</html>

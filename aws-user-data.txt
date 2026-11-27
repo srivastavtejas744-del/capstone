@@ -1,0 +1,7 @@
+#!/bin/bash
+# EC2 User-Data for Launch Template (Amazon Linux 2023)
+dnf update -y
+curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+dnf install -y nodejs git
+npm i -g pm2
+# After boot: cd /home/ec2-user/app/capstone-aws-project && npm install && pm2 start server.js --name capstone && pm2 save
